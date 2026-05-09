@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madaki's Gallery</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Effects -->
+    <div class="ambient-bg glow-1"></div>
+    <div class="ambient-bg glow-2"></div>
+    <div class="ambient-bg glow-3"></div>
+
+    <div class="app-container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1 class="hero-title">Madaki's <span>Gallery</span></h1>
+            <p class="hero-subtitle">A curated collection of breathtaking moments captured through the lens.</p>
+        </header>
+
+        <!-- Filter Navigation -->
+        <nav class="filter-nav glass-panel">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="technology">Technology</button>
+            <button class="filter-btn" data-filter="architecture">Architecture</button>
+            <button class="filter-btn" data-filter="people">People</button>
+            <button class="filter-btn" data-filter="abstract">Abstract</button>
+        </nav>
+
+        <!-- Gallery Grid -->
+        <main>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Images injected via JavaScript -->
+            </div>
+            
+            <!-- Loading indicator or empty state -->
+            <div class="empty-state hidden" id="empty-state">
+                <i class="ph ph-image-broken"></i>
+                <p>No images found in this category.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay" id="lightbox-overlay"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
+                <i class="ph ph-x"></i>
+            </button>
+            
+            <button class="lightbox-nav nav-prev" id="lightbox-prev" aria-label="Previous image">
+                <i class="ph ph-caret-left"></i>
+            </button>
+            
+            <div class="lightbox-image-container">
+                <div class="lightbox-loader hidden" id="lightbox-loader"></div>
+                <img src="" alt="" id="lightbox-image" class="lightbox-img">
+                <div class="lightbox-caption glass-panel" id="lightbox-caption">
+                    <h3 id="lightbox-title">Image Title</h3>
+                    <span id="lightbox-category">Category</span>
+                </div>
+            </div>
+
+            <button class="lightbox-nav nav-next" id="lightbox-next" aria-label="Next image">
+                <i class="ph ph-caret-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
